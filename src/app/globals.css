@@ -1,26 +1,1007 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020304;
+  --foreground: #d1f7c4;
+  --muted: #0b0f14;
+  --grid: rgba(9, 255, 110, 0.08);
+  --neon: #39ff14;
+  --neon-2: #00ffa3;
+  --accent: #79ffea;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-neon: var(--neon);
+  --color-neon-2: var(--neon-2);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(1200px 800px at 50% -10%, rgba(57, 255, 20, 0.06), transparent),
+              radial-gradient(800px 600px at 120% 20%, rgba(0, 255, 163, 0.05), transparent),
+              radial-gradient(900px 700px at -20% 80%, rgba(121, 255, 234, 0.05), transparent),
+              var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle scanlines and grid for hacker vibe */
+.scanlines:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 2px,
+    transparent 3px
+  );
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.grid-overlay:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.45), rgba(0,0,0,0.9));
+  pointer-events: none;
+}
+
+/* Neon button */
+.btn-neon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  color: var(--foreground);
+  text-shadow: 0 0 8px rgba(57,255,20,0.35);
+  box-shadow: 0 0 0 0 rgba(57,255,20,0.4), inset 0 0 24px rgba(57,255,20,0.06);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-neon:hover {
+  border-color: rgba(57, 255, 20, 0.6);
+  box-shadow: 0 0 24px 4px rgba(57,255,20,0.24), inset 0 0 32px rgba(57,255,20,0.12);
+  transform: translateY(-1px);
+}
+
+/* Glitch effect */
+.glitch {
+  position: relative;
+  text-shadow: 0 0 12px rgba(121, 255, 234, 0.35), 0 0 24px rgba(57, 255, 20, 0.18);
+}
+.glitch:before, .glitch:after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.glitch:before {
+  left: 1px;
+  text-shadow: -1px 0 var(--neon);
+  animation: glitch-anim 2.2s infinite linear alternate-reverse;
+}
+.glitch:after {
+  left: -1px;
+  text-shadow: -1px 0 var(--accent);
+  animation: glitch-anim2 1.8s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(10% 0 85% 0); }
+  10% { clip-path: inset(80% 0 5% 0); }
+  20% { clip-path: inset(50% 0 30% 0); }
+  30% { clip-path: inset(10% 0 85% 0); }
+  40% { clip-path: inset(40% 0 55% 0); }
+  50% { clip-path: inset(90% 0 0 0); }
+  60% { clip-path: inset(70% 0 10% 0); }
+  70% { clip-path: inset(30% 0 40% 0); }
+  80% { clip-path: inset(60% 0 20% 0); }
+  90% { clip-path: inset(20% 0 70% 0); }
+  100% { clip-path: inset(10% 0 85% 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip-path: inset(85% 0 10% 0); }
+  10% { clip-path: inset(0 0 90% 0); }
+  20% { clip-path: inset(30% 0 50% 0); }
+  30% { clip-path: inset(85% 0 10% 0); }
+  40% { clip-path: inset(55% 0 40% 0); }
+  50% { clip-path: inset(0 0 90% 0); }
+  60% { clip-path: inset(10% 0 70% 0); }
+  70% { clip-path: inset(40% 0 30% 0); }
+  80% { clip-path: inset(20% 0 60% 0); }
+  90% { clip-path: inset(70% 0 20% 0); }
+  100% { clip-path: inset(85% 0 10% 0); }
+}
+
+/* Crazy animations */
+@keyframes neon-pulse {
+  0%, 100% { 
+    text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 15px #39ff14, 0 0 20px #39ff14;
+  }
+  50% { 
+    text-shadow: 0 0 2px #39ff14, 0 0 5px #39ff14, 0 0 8px #39ff14, 0 0 12px #39ff14;
+  }
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-100vh); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes terminal-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes data-stream {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100vw); }
+}
+
+@keyframes hack-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(57, 255, 20, 0.5), 
+                0 0 10px rgba(57, 255, 20, 0.3),
+                inset 0 0 10px rgba(57, 255, 20, 0.1);
+  }
+  50% { 
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.8), 
+                0 0 30px rgba(57, 255, 20, 0.6),
+                inset 0 0 20px rgba(57, 255, 20, 0.2);
+  }
+}
+
+@keyframes skill-load {
+  0% { width: 0%; }
+  100% { width: var(--skill-width); }
+}
+
+/* Additional hacker effects */
+.neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.terminal-blink {
+  animation: terminal-blink 1s infinite;
+}
+
+.hack-glow {
+  animation: hack-glow 3s ease-in-out infinite;
+}
+
+.data-stream {
+  position: relative;
+  overflow: hidden;
+}
+
+.data-stream::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.1), transparent);
+  animation: data-stream 3s linear infinite;
+}
+
+/* Matrix rain enhancement */
+.matrix-char {
+  animation: matrix-fall linear infinite;
+  animation-duration: var(--fall-duration);
+  animation-delay: var(--fall-delay);
+}
+
+/* Skill bar animations */
+.skill-bar {
+  --skill-width: 0%;
+  animation: skill-load 2s ease-out forwards;
+  animation-delay: var(--skill-delay);
+}
+
+/* Hover effects */
+.btn-neon:hover {
+  animation: hack-glow 0.5s ease-in-out;
+}
+
+/* Terminal window effects */
+.terminal-window {
+  position: relative;
+  background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6));
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.terminal-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(57, 255, 20, 0.03) 2px,
+    rgba(57, 255, 20, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* INSANE HACKER EFFECTS */
+@keyframes scan-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100vw); }
+}
+
+@keyframes holographic-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes cyberpunk-glow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 5px #39ff14,
+      0 0 10px #39ff14,
+      0 0 15px #39ff14,
+      0 0 20px #39ff14,
+      inset 0 0 20px rgba(57, 255, 20, 0.1);
+  }
+  50% { 
+    box-shadow: 
+      0 0 10px #39ff14,
+      0 0 20px #39ff14,
+      0 0 30px #39ff14,
+      0 0 40px #39ff14,
+      inset 0 0 30px rgba(57, 255, 20, 0.2);
+  }
+}
+
+@keyframes matrix-corruption {
+  0% { filter: hue-rotate(0deg) saturate(1); }
+  25% { filter: hue-rotate(90deg) saturate(1.5); }
+  50% { filter: hue-rotate(180deg) saturate(2); }
+  75% { filter: hue-rotate(270deg) saturate(1.5); }
+  100% { filter: hue-rotate(360deg) saturate(1); }
+}
+
+@keyframes digital-noise {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes cyberpunk-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% { 
+    transform: scale(1.05);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes glitch-shift {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes neon-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.9; }
+}
+
+@keyframes data-corruption {
+  0% { text-shadow: 0 0 5px #39ff14; }
+  25% { text-shadow: 0 0 5px #ff1493, 0 0 10px #ff1493; }
+  50% { text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff; }
+  75% { text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00; }
+  100% { text-shadow: 0 0 5px #39ff14; }
+}
+
+/* INSANE EFFECT CLASSES */
+.cyberpunk-glow {
+  animation: cyberpunk-glow 2s ease-in-out infinite;
+}
+
+.matrix-corruption {
+  animation: matrix-corruption 3s linear infinite;
+}
+
+.digital-noise {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(255, 20, 147, 0.1) 0%, transparent 50%);
+  background-size: 200px 200px;
+  animation: digital-noise 4s linear infinite;
+}
+
+.cyberpunk-pulse {
+  animation: cyberpunk-pulse 1.5s ease-in-out infinite;
+}
+
+.glitch-shift {
+  animation: glitch-shift 0.3s ease-in-out infinite;
+}
+
+.neon-flicker {
+  animation: neon-flicker 0.1s ease-in-out infinite;
+}
+
+.data-corruption {
+  animation: data-corruption 2s ease-in-out infinite;
+}
+
+.holographic-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(57, 255, 20, 0.1),
+    transparent,
+    rgba(0, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: holographic-shimmer 3s ease-in-out infinite;
+}
+
+/* INSANE HOVER EFFECTS */
+.btn-neon:hover {
+  animation: cyberpunk-glow 0.5s ease-in-out, glitch-shift 0.2s ease-in-out;
+  transform: translateY(-2px);
+}
+
+.terminal-window:hover {
+  animation: cyberpunk-pulse 1s ease-in-out infinite;
+}
+
+/* SCAN LINE EFFECTS */
+.scan-lines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-lines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(57, 255, 20, 0.1) 2px,
+    rgba(57, 255, 20, 0.1) 4px
+  );
+  animation: scan-line 2s linear infinite;
+  pointer-events: none;
+}
+
+/* BINARY RAIN ENHANCEMENT */
+.binary-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.binary-char {
+  position: absolute;
+  color: rgba(57, 255, 20, 0.3);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  animation: matrix-fall linear infinite;
+}
+
+/* HOLOGRAPHIC EFFECTS */
+.holographic {
+  position: relative;
+  background: linear-gradient(45deg, 
+    rgba(57, 255, 20, 0.1) 0%,
+    rgba(0, 255, 255, 0.1) 25%,
+    rgba(255, 20, 147, 0.1) 50%,
+    rgba(255, 255, 0, 0.1) 75%,
+    rgba(57, 255, 20, 0.1) 100%
+  );
+  background-size: 400% 400%;
+  animation: holographic-shimmer 4s ease-in-out infinite;
+}
+
+/* CYBERPUNK BUTTONS */
+.btn-cyberpunk {
+  position: relative;
+  background: linear-gradient(45deg, #39ff14, #00ffff);
+  border: none;
+  padding: 12px 24px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-cyberpunk::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-cyberpunk:hover::before {
+  left: 100%;
+}
+
+.btn-cyberpunk:hover {
+  animation: cyberpunk-glow 0.5s ease-in-out;
+  transform: translateY(-2px);
+}
+
+/* INSANE TEXT EFFECTS */
+.text-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.text-glitch::before,
+.text-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.text-glitch::before {
+  animation: glitch-shift 0.3s ease-in-out infinite;
+  color: #ff1493;
+  z-index: -1;
+}
+
+.text-glitch::after {
+  animation: glitch-shift 0.3s ease-in-out infinite reverse;
+  color: #00ffff;
+  z-index: -2;
+}
+
+/* CYBERPUNK LOADING */
+.cyberpunk-loader {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(57, 255, 20, 0.3);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.cyberpunk-loader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-top: 2px solid #39ff14;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Terminal Animations */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(57, 255, 20, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(57, 255, 20, 0.6); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(57, 255, 20, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.8);
+    transform: scale(1.02);
+  }
+}
+
+/* Animation Classes */
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Hover Effects */
+.hover-glow:hover {
+  animation: glow 0.5s ease-in-out;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease-in-out;
+}
+
+    /* Terminal Cursor */
+    .terminal-cursor {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Desktop Enhancements */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { 
+        box-shadow: 0 0 5px rgba(57, 255, 20, 0.3);
+        transform: scale(1);
+      }
+      50% { 
+        box-shadow: 0 0 20px rgba(57, 255, 20, 0.6);
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes data-stream {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100vw); }
+    }
+
+    @keyframes matrix-rain {
+      0% { transform: translateY(-100vh); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* Desktop Animation Classes */
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .glow-pulse {
+      animation: glow-pulse 2s ease-in-out infinite;
+    }
+
+    .data-stream {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(57, 255, 20, 0.1),
+        transparent
+      );
+      animation: data-stream 3s linear infinite;
+      pointer-events: none;
+    }
+
+    .matrix-char {
+      animation: matrix-rain linear infinite;
+      animation-duration: var(--fall-duration, 3s);
+      animation-delay: var(--fall-delay, 0s);
+    }
+
+    /* Enhanced Hover Effects */
+    .desktop-icon {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .desktop-icon:hover {
+      transform: translateY(-5px) scale(1.1);
+      filter: drop-shadow(0 10px 20px rgba(57, 255, 20, 0.3));
+    }
+
+    /* Panel Glow Effects */
+    .info-panel {
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .info-panel:hover {
+      border-color: rgba(57, 255, 20, 0.5);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(57, 255, 20, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Terminal Window Enhancements */
+    .terminal-window {
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(57, 255, 20, 0.1);
+    }
+
+    .terminal-window:hover {
+      border-color: rgba(57, 255, 20, 0.5);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(57, 255, 20, 0.2);
+    }
+
+    /* Taskbar Enhancements */
+    .taskbar {
+      backdrop-filter: blur(10px);
+      background: linear-gradient(135deg, rgba(31, 41, 55, 0.9), rgba(17, 24, 39, 0.9));
+      border-top: 1px solid rgba(57, 255, 20, 0.2);
+      box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Floating Elements */
+    .floating-element {
+      animation: float 4s ease-in-out infinite;
+      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(57, 255, 20, 0.2);
+    }
+
+/* Scan Line Animation */
+.scan-line {
+  animation: scan-line 2s linear infinite;
+}
+
+/* Loading Screen Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Matrix Rain Effect */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.matrix-char {
+  animation: matrix-rain 3s linear infinite;
+  animation-delay: calc(var(--delay) * 0.1s);
+}
+
+/* Glitch Effect for Loading Screen */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text-1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ff0040;
+  animation: glitch-1 0.3s infinite;
+}
+
+.glitch-text-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #00ff40;
+  animation: glitch-2 0.3s infinite;
+}
+
+@keyframes glitch-1 {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes glitch-2 {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(2px, -2px);
+  }
+  40% {
+    transform: translate(2px, 2px);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+  }
+  80% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  .desktop-icon {
+    transform: scale(0.8);
+    padding: 0.25rem;
+  }
+  
+  .info-panel {
+    padding: 0.5rem;
+    font-size: 0.625rem;
+    max-width: 180px;
+  }
+  
+  .terminal-window {
+    width: 90vw !important;
+    height: 70vh !important;
+    left: 5vw !important;
+    top: 15vh !important;
+  }
+  
+  .taskbar {
+    height: 3rem;
+    padding: 0.25rem;
+  }
+  
+  .taskbar .flex {
+    gap: 0.25rem;
+  }
+  
+  .taskbar button {
+    padding: 0.125rem 0.25rem;
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-icon {
+    transform: scale(0.7);
+    padding: 0.25rem;
+  }
+  
+  .info-panel {
+    padding: 0.25rem;
+    font-size: 0.5rem;
+    max-width: 150px;
+  }
+  
+  .terminal-window {
+    width: 95vw !important;
+    height: 75vh !important;
+    left: 2.5vw !important;
+    top: 12.5vh !important;
+  }
+  
+  .taskbar {
+    height: 2.5rem;
+    padding: 0.125rem;
+    flex-wrap: wrap;
+  }
+  
+  .taskbar .flex {
+    gap: 0.125rem;
+  }
+  
+  .taskbar button {
+    padding: 0.125rem;
+    font-size: 0.375rem;
+  }
+  
+  .floating-element {
+    display: none;
+  }
+  
+  .scan-line {
+    display: none;
+  }
+  
+  /* Hide desktop icons on very small screens */
+  .desktop-icon {
+    display: none;
+  }
+  
+  /* Show mobile menu instead */
+  .mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-panel {
+    padding: 0.125rem;
+    font-size: 0.375rem;
+    max-width: 120px;
+  }
+  
+  .terminal-window {
+    width: 98vw !important;
+    height: 80vh !important;
+    left: 1vw !important;
+    top: 10vh !important;
+  }
+  
+  .taskbar {
+    height: 2rem;
+    padding: 0.0625rem;
+  }
+  
+  .taskbar button {
+    padding: 0.0625rem;
+    font-size: 0.25rem;
+  }
+  
+  /* Mobile-specific adjustments */
+  .desktop-icon {
+    display: none;
+  }
+  
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(57, 255, 20, 0.3);
+    padding: 0.25rem;
+    z-index: 1000;
+  }
+  
+  .mobile-menu .flex {
+    justify-content: space-around;
+  }
+  
+  .mobile-menu .desktop-icon {
+    display: flex;
+    transform: scale(0.6);
+    padding: 0.125rem;
+  }
+}
+
+/* Mobile Menu Styles */
+.mobile-menu {
+  display: none;
+}
+
+/* Prevent vertical overflow */
+html, body {
+  overflow-x: hidden;
+  max-height: 100vh;
+}
+
+/* Ensure proper viewport usage */
+.min-h-screen {
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+/* Touch-friendly interactions */
+@media (hover: none) and (pointer: coarse) {
+  .desktop-icon:hover {
+    transform: scale(1);
+  }
+  
+  .desktop-icon:active {
+    transform: scale(0.95);
+  }
+  
+  .terminal-window {
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Landscape mobile adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+  .terminal-window {
+    height: 90vh !important;
+    top: 5vh !important;
+  }
+  
+  .taskbar {
+    height: 2.5rem;
+  }
+  
+  .info-panel {
+    max-width: 180px;
+  }
 }
